@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#3B82F6">
+    <title>Smena Kalendari</title>
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiU21lbmEgS2FsZW5kYXJpIiwic2hvcnRfbmFtZSI6IlNtZW5hIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZmZmZmZiIsInRoZW1lX2NvbG9yIjoiIzNCODJGNiIsImlkb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDEwMCAxMDAnJTNFJTNDcmVjdCBmaWxsPSclMjMzQjgyRjYnIHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJy8lM0UlM0N0ZXh0IHg9JzUwJyB5PSc3MCcgZm9udC1zaXplPSc2MCcgdGV4dC1hbmNob3I9J21pZGRsZScgZmlsbD0nd2hpdGUnJTNFUyUzQy90ZXh0JTNFJTNDL3N2ZyUzRSIsInNpemVzIjoiMTkyeDE5MiIsInR5cGUiOiJpbWFnZS9zdmcreG1sIn1dfQ==">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h1>📅 Smena Kalendari</h1>
+        <p>12-soatlik ish jadvali</p>
+    </div>
+    
+    <div class="shift-selector">
+        <label>Sizning smenangiz:</label>
+        <div class="shift-buttons">
+            <button class="shift-btn active" onclick="selectShift(1)">1</button>
+            <button class="shift-btn" onclick="selectShift(2)">2</button>
+            <button class="shift-btn" onclick="selectShift(3)">3</button>
+            <button class="shift-btn" onclick="selectShift(4)">4</button>
+        </div>
+    </div>
+    
+    <div class="month-nav">
+        <button onclick="prevMonth()">◀</button>
+        <h2 id="monthYear"></h2>
+        <button onclick="nextMonth()">▶</button>
+    </div>
+    
+    <div class="legend">
+        <div class="legend-items">
+            <div class="legend-item">
+                <div class="legend-box shift-day">1</div>
+                <span>Kunduz</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box shift-night">1</div>
+                <span>Kecha</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="calendar">
+        <div class="weekdays">
+            <div class="weekday">Yak</div>
+            <div class="weekday">Dush</div>
+            <div class="weekday">Sesh</div>
+            <div class="weekday">Chor</div>
+            <div class="weekday">Pay</div>
+            <div class="weekday">Jum</div>
+            <div class="weekday">Shan</div>
+        </div>
+        <div class="days" id="calendarDays"></div>
+    </div>
+    
+    <div class="install-banner" id="installBanner">
+        <div class="install-text">Telefonning bosh ekraniga qo'shing</div>
+        <button class="install-btn" onclick="installApp()">O'rnatish</button>
+        <button class="close-btn" onclick="closeBanner()">×</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
